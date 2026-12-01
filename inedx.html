@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F2A65A">
+<title>今天，你最大</title>
+<style>
+:root{
+  --theme:#F2A65A;
+  --theme-deep:#E0813F;
+  --theme-soft:rgba(242,166,90,.15);
+  --ink:#463A31;
+  --ink-2:#8B7A6B;
+  --card:rgba(255,255,255,.86);
+  --line:rgba(206,170,136,.45);
+  --sh:0 10px 26px rgba(196,150,110,.18);
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden;background:#FFF8F0}
+body{
+  color:var(--ink);font-size:16px;line-height:1.7;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%;word-break:break-word;
+}
+#bg{
+  position:fixed;inset:0;z-index:-2;
+  background:linear-gradient(168deg,#FFFCF6 0%,#FFF1E0 40%,#FBE2C9 70%,#F7D5B2 100%);
+  background-size:cover;background-position:center center;background-repeat:no-repeat;
+}
+#veil{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,248,240,.45),rgba(255,248,240,.80));
+}
+.app{width:100%;max-width:560px;margin:0 auto;padding:18px 16px calc(76px + env(safe-area-inset-bottom))}
+.hd{text-align:center;margin:8px 0 16px}
+.cover{margin:0;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:.5px;color:#584433}
+.cover-sub{margin:6px 0 0;font-size:13px;color:var(--ink-2);letter-spacing:.3px;line-height:1.6}
+.card{
+  background:var(--card);border:1px solid rgba(255,255,255,.72);border-radius:var(--r);
+  box-shadow:var(--sh);padding:18px 16px;margin-bottom:14px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.sec-title{
+  margin:0 0 12px;font-size:15px;font-weight:700;color:#6B5240;
+  display:flex;align-items:center;gap:8px;line-height:1.4;
+}
+.sec-title i{display:inline-block;width:6px;height:16px;border-radius:4px;background:linear-gradient(180deg,#F8CDA4,var(--theme))}
+.field{margin-bottom:12px;min-width:0}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:6px;font-weight:600}
+input[type=text],textarea,select{
+  width:100%;max-width:100%;min-width:0;font-family:inherit;font-size:15px;color:var(--ink);
+  background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;outline:none;-webkit-appearance:none;appearance:none;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--theme);box-shadow:0 0 0 3px var(--theme-soft)}
+textarea{resize:vertical;min-height:98px;line-height:1.65}
+select{padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,#B08A6A 50%),linear-gradient(135deg,#B08A6A 50%,transparent 50%);
+  background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.err{border-color:#E9705B!important;background:#FFF6F3!important}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{margin:6px 0 0;font-size:12px;color:var(--ink-2);line-height:1.6}
+.center{text-align:center}
+
+.btn{
+  display:block;width:100%;border:none;border-radius:999px;padding:14px 18px;
+  font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;line-height:1.3;
+  transition:transform .16s,box-shadow .16s,opacity .16s;
+}
+.btn:active{transform:scale(.975)}
+.btn:disabled{opacity:.62;pointer-events:none}
+.btn.primary{background:linear-gradient(135deg,#F9BE7C,#EF8A5C);color:#fff;box-shadow:0 10px 20px rgba(239,138,92,.30)}
+.btn.ghost{background:#fff;color:#8A5A32;border:1px solid var(--line);box-shadow:0 4px 12px rgba(206,170,136,.16)}
+
+.qbox{border:1px solid rgba(206,170,136,.28);background:rgba(255,252,247,.72);border-radius:16px;padding:14px 12px;margin-bottom:14px}
+.qhead{margin-bottom:10px}
+.qno{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;color:#fff;background:linear-gradient(135deg,#F9BE7C,#EF8A5C);padding:2px 10px;border-radius:999px}
+
+.greet{margin:0 0 12px;font-size:16px;font-weight:700;color:#6B5240;text-align:center;line-height:1.6}
+.scratch-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px dashed rgba(206,170,136,.55);background:rgba(255,252,247,.94)}
+.bless{min-height:196px;padding:26px 18px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.bless-text{margin:0;font-size:16px;line-height:1.85;color:#4B3D32;text-align:justify;font-weight:500}
+.bless-sign{margin:0;text-align:right;font-size:14px;color:#A0836A;line-height:1.6}
+#scratchCanvas{position:absolute;top:0;left:0;touch-action:none;cursor:crosshair;display:block}
+
+.q-progress{margin:0 0 8px;font-size:12px;color:var(--theme-deep);font-weight:700;letter-spacing:.5px}
+.q-text{margin:0 0 14px;font-size:16px;font-weight:700;color:#584433;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  border:1px solid var(--line);background:#fff;border-radius:14px;
+  padding:13px 12px;font-family:inherit;font-size:15px;color:var(--ink);line-height:1.5;
+  cursor:pointer;transition:transform .16s,background .18s,border-color .18s,box-shadow .18s;
+}
+.opt:active{transform:scale(.985)}
+.opt-tag{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#B08050;background:var(--theme-soft)}
+.opt-txt{flex:1 1 auto;min-width:0}
+.opt.ok{border-color:#8CC7A1;background:#F3FBF6}
+.opt.ok .opt-tag{background:#8CC7A1;color:#fff}
+.opt.bad{border-color:#E9705B;background:#FFF4F1;animation:shake .32s ease}
+.opt.bad .opt-tag{background:#E9705B;color:#fff}
+.opt.disabled{opacity:.55;pointer-events:none}
+.feedback{margin:12px 0 0;min-height:20px;font-size:14px;font-weight:600;text-align:center;color:#A0836A}
+.feedback.ok{color:#569A72}
+.feedback.bad{color:#D2644F}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.egg-text{margin:0 0 16px;font-size:15px;line-height:1.85;color:#4B3D32}
+.banner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(255,255,255,.9);border:1px dashed var(--theme);border-radius:14px;
+  padding:9px 12px;margin-bottom:12px;font-size:12px;color:#8A5A32;line-height:1.5;
+}
+.banner button{border:none;background:var(--theme);color:#fff;font-family:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;flex:0 0 auto}
+.link-status{margin:8px 0 0;font-size:12px;line-height:1.65;color:var(--ink-2);word-break:break-all}
+.link-status.ok{color:#3E8E5F;font-weight:600}
+.link-status.bad{color:#C4593F;font-weight:600}
+
+.particles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}
+.particle{position:absolute;top:-10vh;animation-name:fall;animation-timing-function:cubic-bezier(.4,.1,.7,1);animation-fill-mode:forwards;text-shadow:0 1px 2px rgba(255,255,255,.7)}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  12%{opacity:1}
+  100%{transform:translateY(112vh) rotate(300deg);opacity:0}
+}
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  max-width:86%;padding:10px 16px;border-radius:999px;background:rgba(70,58,49,.93);color:#fff;
+  font-size:14px;line-height:1.5;text-align:center;opacity:0;transition:opacity .24s,transform .24s;
+  z-index:60;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;pointer-events:none;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;
+  font-size:12px;color:#9A8A7C;letter-spacing:.3px;
+  background:linear-gradient(180deg,rgba(255,248,240,0),rgba(255,248,240,.94) 42%);
+}
+@media (max-width:340px){
+  .cover{font-size:26px}
+  .row2{grid-template-columns:1fr}
+}
+/* 进入即展示，最多 0.5s 淡入，不做任何中间页 */
+@keyframes viewFade{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+.fade-in{animation:viewFade .5s ease both}
+@media (prefers-reduced-motion: reduce){
+  .fade-in{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+<div id="veil"></div>
+<div id="particles" class="particles"></div>
+
+<div class="app">
+
+  <!-- ================= 发送者模式 ================= -->
+  <section id="viewSender" class="view" hidden>
+    <div class="hd">
+      <p class="cover" style="font-size:22px">做一张只属于你们的贺卡</p>
+      <p class="cover-sub">填名字、写祝福、出 3 道题，生成一个能刮、能答题、能听歌的链接</p>
+    </div>
+
+    <div class="card">
+      <p class="sec-title"><i></i>1 · 名字与祝福</p>
+      <div class="row2">
+        <div class="field">
+          <label for="inTo">收件人名字</label>
+          <input id="inTo" type="text" maxlength="12" placeholder="例：小满" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="inFrom">你的名字</label>
+          <input id="inFrom" type="text" maxlength="12" placeholder="例：阿哲" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="inMsg">想对TA说的话</label>
+        <textarea id="inMsg" rows="4" maxlength="200" placeholder="例：祝你今天每件事都刚好顺心，蛋糕多吃一块，愿望许大一点。"></textarea>
+        <p class="tip">建议 80 字以内，越具体越戳人。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="sec-title"><i></i>2 · 出 3 道小问题</p>
+      <p class="tip" style="margin:0 0 12px">答案只有你们知道，接收者答对 3 题才能解锁彩蛋。</p>
+
+      <div class="qbox">
+        <div class="qhead"><span class="qno">Q1</span></div>
+        <div class="field">
+          <input class="q-title" type="text" maxlength="40" placeholder="题干 例：我们第一次见面是在哪里？" autocomplete="off">
+        </div>
+        <div class="field">
+          <input class="q-a" type="text" maxlength="20" placeholder="选项 A 例：学校门口的小面馆" autocomplete="off">
+        </div>
+        <div class="field">
+          <input class="q-b" type="text" maxlength="20" placeholder="选项 B 例：电影院" autocomplete="off">
+        </div>
+        <div class="field">
+          <input class="q-c" type="text" maxlength="20" placeholder="选项 C 例：想不起来了" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>正确答案是</label>
+          <select class="q-ans">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="qbox">
+        <div class="qhead"><span class="qno">Q2</span></div>
+        <div class="field">
+          <input class="q-title" type="text" maxlength="40" placeholder="题干 例：我最爱吃的那样东西是？" autocomplete="off">
+        </div>
+        <div class="field">
+          <input class="q-a" type="text" maxlength="20" placeholder="选项 A 例：草莓奶油蛋糕" autocomplete="off">
+        </div>
+        <div class="field">
+          <input class="q-b" type="text" maxlength="20" placeholder="选项 B 例：番茄牛腩" autocomplete="off">
+        </div>
+        <div class="field">
+          <input class="q-c" type="text" maxlength="20" placeholder="选项 C 例：随便，都行" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>正确答案是</label>
+          <select class="q-ans">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="qbox">
+        <div class="qhead"><span class="qno">Q3</span></div>
+        <div class="field">
+          <input class="q-title" type="text" maxlength="40" placeholder="题干 例：我们说好的下一个地方是？" autocomplete="off">
+        </div>
+        <div class="field">
+          <input class="q-a" type="text" maxlength="20" placeholder="选项 A 例：海边" autocomplete="off">
+        </div>
+        <div class="field">
+          <input class="q-b" type="text" maxlength="20" placeholder="选项 B 例：山里" autocomplete="off">
+        </div>
+        <div class="field">
+          <input class="q-c" type="text" maxlength="20" placeholder="选项 C 例：还没定" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>正确答案是</label>
+          <select class="q-ans">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="sec-title"><i></i>3 · 生成链接</p>
+      <button class="btn primary" id="btnBuild" type="button">生成专属贺卡</button>
+      <button class="btn ghost" id="btnPreview" type="button" style="margin-top:10px">预览贺卡</button>
+      <div id="linkBox" hidden style="margin-top:14px">
+        <label for="linkOut">复制这条链接发给 TA</label>
+        <input id="linkOut" type="text" readonly onclick="this.select()">
+        <p class="link-status" id="linkStatus" hidden></p>
+        <button class="btn primary" id="btnCopyLink" type="button" style="margin-top:10px">复制链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 接收者模式 ================= -->
+  <section id="viewCard" class="view" hidden>
+    <div class="hd">
+      <p class="cover" id="coverTitle">今天，你最大</p>
+      <p class="cover-sub" id="fromSub"></p>
+    </div>
+
+    <div class="banner" id="previewBanner" hidden>
+      <span>预览模式：别人打开看到的就是这样</span>
+      <button type="button" id="exitPreview">退出预览</button>
+    </div>
+
+    <div class="card">
+      <p class="greet" id="greetLine"></p>
+      <div class="scratch-wrap" id="scratchWrap">
+        <div class="bless">
+          <p class="bless-text" id="blessText"></p>
+          <p class="bless-sign" id="blessSign"></p>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <p class="tip center" id="scratchHint">用手指（或鼠标）把灰色刮开 ✨ 刮到 60% 会自动全部揭开</p>
+    </div>
+
+    <div class="card" id="quizCard" hidden>
+      <p class="sec-title"><i></i>回答 3 个小问题，解锁彩蛋</p>
+      <p class="tip" id="noQuizTip" hidden>这张贺卡还没设置题目哦</p>
+      <div id="quizBody">
+        <p class="q-progress" id="qProgress"></p>
+        <p class="q-text" id="qText"></p>
+        <div class="opts" id="opts"></div>
+        <p class="feedback" id="feedback"></p>
+      </div>
+    </div>
+
+    <div class="card" id="eggCard" hidden>
+      <p class="sec-title"><i></i>彩蛋已解锁</p>
+      <p class="egg-text" id="eggText"></p>
+      <button class="btn primary" id="musicBtn" type="button">♪ 点我听生日快乐歌</button>
+      <p class="tip center" id="musicTip">八音盒版 · 点一下开始，再点一下暂停</p>
+    </div>
+  </section>
+
+  <!-- ================= 链接异常兜底 ================= -->
+  <section id="viewError" class="view" hidden>
+    <div class="hd">
+      <p class="cover" style="font-size:24px">链接好像不完整</p>
+      <p class="cover-sub">这张贺卡链接不完整，请让发送者重新生成</p>
+    </div>
+    <div class="card">
+      <p class="bless-text">卡片本身没坏，只是链接里的内容没传完整。可以请对方原样再发一次链接，或者让他重新生成一张。</p>
+      <button class="btn primary" id="backToBuild" type="button" style="margin-top:16px">我也要做一张</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="footbar">长按可保存，但转发链接才有完整互动</div>
+
+<script>
+/* =========================================================
+   CONFIG 配置区（改这里就行）
+   ========================================================= */
+const CONFIG = {
+  title: '今天，你最大',                       // 封面标题（≤10 字）
+  defaultMessage: '生日快乐。今天不用懂事，不用扛事，想吃就吃，想睡就睡。愿你想要的都实现，不想要的都绕开。',
+  signature: '—— 你的专属许愿搭子',            // 落款（一句短句）
+  bgImage: 'bg.jpg',                            // 背景图占位：换成你的图片 URL；找不到自动退回暖色渐变
+  music: '',                                    // 留空 = 内置"八音盒版生日快乐歌"（Web Audio 合成，无需音频文件、离线可用）；填 'music.mp3' 则改用自己的音频
+  themeColor: '#F2A65A',                        // 主色（奶油白 + 暖橘 + 浅金）
+  eggMessage: '偷偷说：我在蛋糕里藏了一张许愿券，随时能兑换一次我的随叫随到。现在，去把蜡烛吹了吧。',
+  // 可选：如果你有自建/国内可用的短链接口，填在这里，会优先使用。
+  // 形如 'https://你的域名/shorten?url={url}'，{url} 会被替换成已编码的长链接；
+  // 接口返回 JSON 含 shorturl / short_url / url 任一字段即可。留空则只用下面的公共接口。
+  shortApi: ''
+};
+
+/* =========================================================
+   内联 lz-string（精简版，仅保留 URL 安全所需的压缩/解压）
+   原始算法来自 lz-string (MIT)，作者 Pieroxy
+   ========================================================= */
+var LZString = (function () {
+  var f = String.fromCharCode;
+  var keyStrUriSafe = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$";
+  var baseReverseDic = {};
+
+  function getBaseValue(alphabet, character) {
+    if (!baseReverseDic[alphabet]) {
+      baseReverseDic[alphabet] = {};
+      for (var i = 0; i < alphabet.length; i++) {
+        baseReverseDic[alphabet][alphabet.charAt(i)] = i;
+      }
+    }
+    return baseReverseDic[alphabet][character];
+  }
+
+  function _compress(uncompressed, bitsPerChar, getCharFromInt) {
+    if (uncompressed == null) return "";
+    var i, value,
+      context_dictionary = {},
+      context_dictionaryToCreate = {},
+      context_c = "",
+      context_wc = "",
+      context_w = "",
+      context_enlargeIn = 2,
+      context_dictSize = 3,
+      context_numBits = 2,
+      context_data = [],
+      context_data_val = 0,
+      context_data_position = 0,
+      ii;
+
+    for (ii = 0; ii < uncompressed.length; ii += 1) {
+      context_c = uncompressed.charAt(ii);
+      if (!Object.prototype.hasOwnProperty.call(context_dictionary, context_c)) {
+        context_dictionary[context_c] = context_dictSize++;
+        context_dictionaryToCreate[context_c] = true;
+      }
+
+      context_wc = context_w + context_c;
+      if (Object.prototype.hasOwnProperty.call(context_dictionary, context_wc)) {
+        context_w = context_wc;
+      } else {
+        if (Object.prototype.hasOwnProperty.call(context_dictionaryToCreate, context_w)) {
+          if (context_w.charCodeAt(0) < 256) {
+            for (i = 0; i < context_numBits; i++) {
+              context_data_val = (context_data_val << 1);
+              if (context_data_position == bitsPerChar - 1) {
+                context_data_position = 0;
+                context_data.push(getCharFromInt(context_data_val));
+                context_data_val = 0;
+              } else {
+                context_data_position++;
+              }
+            }
+            value = context_w.charCodeAt(0);
+            for (i = 0; i < 8; i++) {
+              context_data_val = (context_data_val << 1) | (value & 1);
+              if (context_data_position == bitsPerChar - 1) {
+                context_data_position = 0;
+                context_data.push(getCharFromInt(context_data_val));
+                context_data_val = 0;
+              } else {
+                context_data_position++;
+              }
+              value = value >> 1;
+            }
+          } else {
+            value = 1;
+            for (i = 0; i < context_numBits; i++) {
+              context_data_val = (context_data_val << 1) | value;
+              if (context_data_position == bitsPerChar - 1) {
+                context_data_position = 0;
+                context_data.push(getCharFromInt(context_data_val));
+                context_data_val = 0;
+              } else {
+                context_data_position++;
+              }
+              value = 0;
+            }
+            value = context_w.charCodeAt(0);
+            for (i = 0; i < 16; i++) {
+              context_data_val = (context_data_val << 1) | (value & 1);
+              if (context_data_position == bitsPerChar - 1) {
+                context_data_position = 0;
+                context_data.push(getCharFromInt(context_data_val));
+                context_data_val = 0;
+              } else {
+                context_data_position++;
+              }
+              value = value >> 1;
+            }
+          }
+          context_enlargeIn--;
+          if (context_enlargeIn == 0) {
+            context_enlargeIn = Math.pow(2, context_numBits);
+            context_numBits++;
+          }
+          delete context_dictionaryToCreate[context_w];
+        } else {
+          value = context_dictionary[context_w];
+          for (i = 0; i < context_numBits; i++) {
+            context_data_val = (context_data_val << 1) | (value & 1);
+            if (context_data_position == bitsPerChar - 1) {
+              context_data_position = 0;
+              context_data.push(getCharFromInt(context_data_val));
+              context_data_val = 0;
+            } else {
+              context_data_position++;
+            }
+            value = value >> 1;
+          }
+        }
+        context_enlargeIn--;
+        if (context_enlargeIn == 0) {
+          context_enlargeIn = Math.pow(2, context_numBits);
+          context_numBits++;
+        }
+        context_dictionary[context_wc] = context_dictSize++;
+        context_w = String(context_c);
+      }
+    }
+
+    if (context_w !== "") {
+      if (Object.prototype.hasOwnProperty.call(context_dictionaryToCreate, context_w)) {
+        if (context_w.charCodeAt(0) < 256) {
+          for (i = 0; i < context_numBits; i++) {
+            context_data_val = (context_data_val << 1);
+            if (context_data_position == bitsPerChar - 1) {
+              context_data_position = 0;
+              context_data.push(getCharFromInt(context_data_val));
+              context_data_val = 0;
+            } else {
+              context_data_position++;
+            }
+          }
+          value = context_w.charCodeAt(0);
+          for (i = 0; i < 8; i++) {
+            context_data_val = (context_data_val << 1) | (value & 1);
+            if (context_data_position == bitsPerChar - 1) {
+              context_data_position = 0;
+              context_data.push(getCharFromInt(context_data_val));
+              context_data_val = 0;
+            } else {
+              context_data_position++;
+            }
+            value = value >> 1;
+          }
+        } else {
+          value = 1;
+          for (i = 0; i < context_numBits; i++) {
+            context_data_val = (context_data_val << 1) | value;
+            if (context_data_position == bitsPerChar - 1) {
+              context_data_position = 0;
+              context_data.push(getCharFromInt(context_data_val));
+              context_data_val = 0;
+            } else {
+              context_data_position++;
+            }
+            value = 0;
+          }
+          value = context_w.charCodeAt(0);
+          for (i = 0; i < 16; i++) {
+            context_data_val = (context_data_val << 1) | (value & 1);
+            if (context_data_position == bitsPerChar - 1) {
+              context_data_position = 0;
+              context_data.push(getCharFromInt(context_data_val));
+              context_data_val = 0;
+            } else {
+              context_data_position++;
+            }
+            value = value >> 1;
+          }
+        }
+        context_enlargeIn--;
+        if (context_enlargeIn == 0) {
+          context_enlargeIn = Math.pow(2, context_numBits);
+          context_numBits++;
+        }
+        delete context_dictionaryToCreate[context_w];
+      } else {
+        value = context_dictionary[context_w];
+        for (i = 0; i < context_numBits; i++) {
+          context_data_val = (context_data_val << 1) | (value & 1);
+          if (context_data_position == bitsPerChar - 1) {
+            context_data_position = 0;
+            context_data.push(getCharFromInt(context_data_val));
+            context_data_val = 0;
+          } else {
+            context_data_position++;
+          }
+          value = value >> 1;
+        }
+      }
+      context_enlargeIn--;
+      if (context_enlargeIn == 0) {
+        context_enlargeIn = Math.pow(2, context_numBits);
+        context_numBits++;
+      }
+    }
+
+    value = 2;
+    for (i = 0; i < context_numBits; i++) {
+      context_data_val = (context_data_val << 1) | (value & 1);
+      if (context_data_position == bitsPerChar - 1) {
+        context_data_position = 0;
+        context_data.push(getCharFromInt(context_data_val));
+        context_data_val = 0;
+      } else {
+        context_data_position++;
+      }
+      value = value >> 1;
+    }
+
+    while (true) {
+      context_data_val = (context_data_val << 1);
+      if (context_data_position == bitsPerChar - 1) {
+        context_data.push(getCharFromInt(context_data_val));
+        break;
+      } else context_data_position++;
+    }
+    return context_data.join('');
+  }
+
+  function _decompress(length, resetValue, getNextValue) {
+    var dictionary = [],
+      next,
+      enlargeIn = 4,
+      dictSize = 4,
+      numBits = 3,
+      entry = "",
+      result = [],
+      i,
+      w,
+      bits, resb, maxpower, power,
+      c,
+      data = { val: getNextValue(0), position: resetValue, index: 1 };
+
+    for (i = 0; i < 3; i += 1) {
+      dictionary[i] = i;
+    }
+
+    bits = 0;
+    maxpower = Math.pow(2, 2);
+    power = 1;
+    while (power != maxpower) {
+      resb = data.val & data.position;
+      data.position >>= 1;
+      if (data.position == 0) {
+        data.position = resetValue;
+        data.val = getNextValue(data.index++);
+      }
+      bits |= (resb > 0 ? 1 : 0) * power;
+      power <<= 1;
+    }
+
+    switch (next = bits) {
+      case 0:
+        bits = 0;
+        maxpower = Math.pow(2, 8);
+        power = 1;
+        while (power != maxpower) {
+          resb = data.val & data.position;
+          data.position >>= 1;
+          if (data.position == 0) {
+            data.position = resetValue;
+            data.val = getNextValue(data.index++);
+          }
+          bits |= (resb > 0 ? 1 : 0) * power;
+          power <<= 1;
+        }
+        c = f(bits);
+        break;
+      case 1:
+        bits = 0;
+        maxpower = Math.pow(2, 16);
+        power = 1;
+        while (power != maxpower) {
+          resb = data.val & data.position;
+          data.position >>= 1;
+          if (data.position == 0) {
+            data.position = resetValue;
+            data.val = getNextValue(data.index++);
+          }
+          bits |= (resb > 0 ? 1 : 0) * power;
+          power <<= 1;
+        }
+        c = f(bits);
+        break;
+      case 2:
+        return "";
+    }
+    dictionary[3] = c;
+    w = c;
+    result.push(c);
+    while (true) {
+      if (data.index > length) {
+        return "";
+      }
+
+      bits = 0;
+      maxpower = Math.pow(2, numBits);
+      power = 1;
+      while (power != maxpower) {
+        resb = data.val & data.position;
+        data.position >>= 1;
+        if (data.position == 0) {
+          data.position = resetValue;
+          data.val = getNextValue(data.index++);
+        }
+        bits |= (resb > 0 ? 1 : 0) * power;
+        power <<= 1;
+      }
+
+      switch (c = bits) {
+        case 0:
+          bits = 0;
+          maxpower = Math.pow(2, 8);
+          power = 1;
+          while (power != maxpower) {
+            resb = data.val & data.position;
+            data.position >>= 1;
+            if (data.position == 0) {
+              data.position = resetValue;
+              data.val = getNextValue(data.index++);
+            }
+            bits |= (resb > 0 ? 1 : 0) * power;
+            power <<= 1;
+          }
+          dictionary[dictSize++] = f(bits);
+          c = dictSize - 1;
+          enlargeIn--;
+          break;
+        case 1:
+          bits = 0;
+          maxpower = Math.pow(2, 16);
+          power = 1;
+          while (power != maxpower) {
+            resb = data.val & data.position;
+            data.position >>= 1;
+            if (data.position == 0) {
+              data.position = resetValue;
+              data.val = getNextValue(data.index++);
+            }
+            bits |= (resb > 0 ? 1 : 0) * power;
+            power <<= 1;
+          }
+          dictionary[dictSize++] = f(bits);
+          c = dictSize - 1;
+          enlargeIn--;
+          break;
+        case 2:
+          return result.join('');
+      }
+
+      if (enlargeIn == 0) {
+        enlargeIn = Math.pow(2, numBits);
+        numBits++;
+      }
+
+      if (dictionary[c]) {
+        entry = dictionary[c];
+      } else {
+        if (c === dictSize) {
+          entry = w + w.charAt(0);
+        } else {
+          return null;
+        }
+      }
+      result.push(entry);
+
+      dictionary[dictSize++] = w + entry.charAt(0);
+      enlargeIn--;
+
+      w = entry;
+
+      if (enlargeIn == 0) {
+        enlargeIn = Math.pow(2, numBits);
+        numBits++;
+      }
+    }
+  }
+
+  return {
+    compressToEncodedURIComponent: function (input) {
+      if (input == null) return "";
+      return _compress(input, 6, function (a) { return keyStrUriSafe.charAt(a); });
+    },
+    decompressFromEncodedURIComponent: function (input) {
+      if (input == null) return "";
+      if (input === "") return null;
+      input = input.replace(/ /g, "+");
+      return _decompress(input.length, 32, function (index) { return getBaseValue(keyStrUriSafe, input.charAt(index)); });
+    }
+  };
+})();
+
+/* =========================================================
+   压缩 / 解压（带前缀：c = lz 压缩，u = 降级模式）
+   ========================================================= */
+function compressData(str) {
+  try {
+    var c = LZString.compressToEncodedURIComponent(str);
+    if (typeof c === 'string' && c) return 'c' + c;
+  } catch (e) {}
+  // 降级模式：lz-string 不可用时退回 encodeURIComponent
+  return 'u' + encodeURIComponent(str);
+}
+
+function decompressData(raw) {
+  if (!raw) return '';
+  var s = String(raw);
+  var lz = s.replace(/ /g, '+');   // '+' 在 query 里可能被解析成空格
+
+  if (lz.charAt(0) === 'c') {
+    var out = null;
+    try { out = LZString.decompressFromEncodedURIComponent(lz.slice(1)); } catch (e) { out = null; }
+    if (typeof out === 'string' && out) return out;
+    return s;   // 极少数旧文本恰好以 c 开头，原样返回
+  }
+  if (lz.charAt(0) === 'u') {
+    var body = s.slice(1);
+    // 有的调用方传进来的是已解码的串，有的是原始 token（以 % 开头）
+    if (body.charAt(0) === '%') {
+      try { return decodeURIComponent(body); } catch (e) {}
+    }
+    return body;
+  }
+
+  // 旧版：无前缀的压缩串 或 纯 encodeURIComponent 串
+  try {
+    var d = LZString.decompressFromEncodedURIComponent(lz);
+    if (typeof d === 'string' && d) return d;
+  } catch (e) {}
+  try { return decodeURIComponent(s); } catch (e) {}
+  return s;
+}
+
+/* 贺卡数据：多级兼容解析（新版压缩 / 旧版未压缩 / 编码过的旧版） */
+function parseCardPayload(raw) {
+  if (!raw) return null;
+  var candidates = [];
+  var d = decompressData(raw);
+  if (d) candidates.push(d);
+  candidates.push(String(raw));
+  try { candidates.push(decodeURIComponent(String(raw))); } catch (e) {}
+
+  for (var i = 0; i < candidates.length; i++) {
+    try {
+      var o = JSON.parse(candidates[i]);
+      if (o && typeof o === 'object' && !Array.isArray(o)) return o;
+      if (typeof o === 'string') return { msg: o };
+    } catch (e) {}
+  }
+  return null;
+}
+
+/* =========================================================
+   短链服务（is.gd 主用，v.gd / 代理兜底，失败降级）
+   ========================================================= */
+function fetchJsonWithTimeout(url, ms) {
+  return new Promise(function (resolve) {
+    var finished = false;
+    var timer = setTimeout(function () {
+      if (!finished) { finished = true; resolve(null); }
+    }, ms || 4000);
+
+    try {
+      fetch(url, { method: 'GET', mode: 'cors', cache: 'no-store', credentials: 'omit' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          return r.text();
+        })
+        .then(function (txt) {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          var j = null;
+          try { j = JSON.parse(txt); } catch (e) { j = null; }
+          resolve(j);
+        })
+        .catch(function () {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          resolve(null);
+        });
+    } catch (err) {
+      if (!finished) { finished = true; clearTimeout(timer); resolve(null); }
+    }
+  });
+}
+
+function shortenUrl(longUrl, onStage) {
+  if (!longUrl) return Promise.resolve(null);
+  // 必须是带参数的完整地址（?data=...），否则不生成短链、直接降级
+  if (!isFullHttpUrl(longUrl)) return Promise.resolve(null);
+  if (longUrl.indexOf('data=') < 0) return Promise.resolve(null);
+  if (longUrl.length > 4800) return Promise.resolve(null);   // 超长链接直接降级
+
+  var enc = encodeURIComponent(longUrl);
+  var proxyTarget = encodeURIComponent('https://is.gd/create.php?format=json&url=' + enc);
+
+  var steps = [];
+
+  // 0) 自建/自定义接口（CONFIG.shortApi 里配了才用）
+  if (CONFIG.shortApi && String(CONFIG.shortApi).indexOf('{url}') >= 0) {
+    steps.push({ name: '自定义接口', url: String(CONFIG.shortApi).replace('{url}', enc), ms: 5000 });
+  }
+
+  steps.push({ name: 'is.gd', url: 'https://is.gd/create.php?format=json&url=' + enc, ms: 4500 });
+  steps.push({ name: 'v.gd', url: 'https://v.gd/create.php?format=json&url=' + enc, ms: 3500 });
+  steps.push({ name: 'proxy', url: 'https://api.allorigins.win/raw?url=' + proxyTarget, ms: 4500 });
+
+  return steps.reduce(function (chain, step) {
+    return chain.then(function (found) {
+      if (found) return found;
+      if (typeof onStage === 'function') onStage(step.name);
+      return fetchJsonWithTimeout(step.url, step.ms).then(function (j) {
+        return pickShortUrl(j);
+      });
+    });
+  }, Promise.resolve(null));
+}
+
+/* 从接口返回里挑出短链（兼容 shorturl / short_url / url 三种字段） */
+function pickShortUrl(j) {
+  if (!j) return null;
+  var cands = [j.shorturl, j.short_url, j.url, j.result];
+  for (var i = 0; i < cands.length; i++) {
+    var v = cands[i];
+    if (typeof v === 'string' && /^https?:\/\//.test(v)) return v;
+  }
+  return null;
+}
+
+/* 统一处理：先给长链，再换短链，失败降级并提示 */
+function generateWithShortLink(longUrl, ui) {
+  ui.status.hidden = false;
+  ui.status.textContent = '正在生成短链接…（长链接已可用）';
+  ui.status.className = 'link-status';
+  ui.input.value = longUrl;
+  ui.copy.textContent = '复制链接';
+
+  function finish(shortUrl) {
+    if (shortUrl) {
+      ui.input.value = shortUrl;
+      ui.status.textContent = '短链接已生成 ✓';
+      ui.status.className = 'link-status ok';
+      ui.copy.textContent = '复制短链接';
+    } else {
+      ui.input.value = longUrl;
+      ui.status.textContent = '短链接生成失败，可复制此链接使用';
+      ui.status.className = 'link-status bad';
+      ui.copy.textContent = '复制长链接';
+    }
+    if (typeof ui.onShort === 'function') ui.onShort(shortUrl || '');
+    if (typeof ui.end === 'function') ui.end();
+  }
+
+  shortenUrl(longUrl, function (stage) {
+    ui.status.textContent = '正在生成短链接…（' + stage + '）';
+  }).then(function (s) { finish(s); }, function () { finish(null); });
+}
+
+/* =========================================================
+   基础工具
+   ========================================================= */
+const $ = function (id) { return document.getElementById(id); };
+const state = {
+  data: null,
+  preview: false,
+  previewData: null,
+  scratchDone: false,
+  qs: [],
+  quizIndex: 0,
+  answered: false,
+  audio: null,
+  building: false
+};
+/* 已拿到的短链（复制按钮只认这个，避免误复制长链） */
+const shortStore = { card: '' };
+let scratchTimer = null;
+let toastTimer = null;
+
+function show(id) { const el = $(id); if (el) el.hidden = false; }
+function hide(id) { const el = $(id); if (el) el.hidden = true; }
+
+function switchView(name) {
+  ['viewSender', 'viewCard', 'viewError'].forEach(function (id) {
+    const el = $(id);
+    if (el) el.hidden = (id !== name);
+  });
+  // 只给当前视图加 0.5s 淡入，页面本身就是贺卡，不存在"再点一次"
+  const active = $(name);
+  if (active) {
+    active.classList.remove('fade-in');
+    void active.offsetWidth;
+    active.classList.add('fade-in');
+  }
+}
+
+function toast(msg) {
+  let t = $('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+
+function hexToRgb(hex) {
+  let h = String(hex || '').replace('#', '').trim();
+  if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+function applyTheme() {
+  const c = CONFIG.themeColor || '#F2A65A';
+  const rgb = hexToRgb(c) || [242, 166, 90];
+  document.documentElement.style.setProperty('--theme', c);
+  document.documentElement.style.setProperty('--theme-soft', 'rgba(' + rgb.join(',') + ',.15)');
+}
+
+function setupBg() {
+  const bg = $('bg');
+  if (!bg || !CONFIG.bgImage) return;
+  const probe = new Image();
+  probe.onload = function () {
+    bg.style.backgroundImage =
+      'linear-gradient(180deg,rgba(255,248,240,.42),rgba(255,248,240,.74)), url("' + CONFIG.bgImage + '")';
+  };
+  probe.onerror = function () { /* 图片找不到：保持暖色渐变，不报错、不白屏 */ };
+  probe.src = CONFIG.bgImage;
+}
+
+function baseUrl() {
+  return location.href.split('#')[0].split('?')[0];
+}
+
+/* 只对合法的 http(s) 完整地址做短链，绝不拿"首页地址"去缩短 */
+function isFullHttpUrl(u) {
+  return /^https?:\/\/[^\s]+/i.test(String(u)) && String(u).indexOf('?') > 0;
+}
+
+function mark(el, bad) {
+  if (!el) return;
+  if (bad) el.classList.add('err');
+  else el.classList.remove('err');
+}
+
+function copyText(text) {
+  return new Promise(function (resolve) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }).catch(function () { resolve(false); });
+        return;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-2000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      resolve(!!ok);
+    } catch (e) {
+      resolve(false);
+    }
+  });
+}
+
+function copyAndToast(text) {
+  if (!text) { toast('还没有链接可以复制哦'); return; }
+  copyText(text).then(function (ok) {
+    toast(ok ? '已复制 ✓ 去粘贴发给 TA 吧' : '复制失败，长按上面的链接手动复制');
+  });
+}
+
+/* =========================================================
+   发送者模式：表单读取 / 生成链接 / 预览
+   ========================================================= */
+function readForm() {
+  const toEl = $('inTo'), fromEl = $('inFrom'), msgEl = $('inMsg');
+  let bad = false;
+
+  [[toEl, toEl.value.trim()], [fromEl, fromEl.value.trim()], [msgEl, msgEl.value.trim()]].forEach(function (pair) {
+    const el = pair[0], v = pair[1];
+    const ok = v.length > 0;
+    mark(el, !ok);
+    if (!ok) bad = true;
+  });
+
+  const qs = [];
+  const boxes = document.querySelectorAll('.qbox');
+  Array.prototype.forEach.call(boxes, function (box) {
+    const t = box.querySelector('.q-title');
+    const a = box.querySelector('.q-a');
+    const b = box.querySelector('.q-b');
+    const c = box.querySelector('.q-c');
+    const ans = box.querySelector('.q-ans');
+    const fields = [t, a, b, c];
+    let ok = true;
+    fields.forEach(function (el) {
+      const filled = !!(el && el.value.trim());
+      mark(el, !filled);
+      if (!filled) ok = false;
+    });
+    if (!ok) bad = true;
+    qs.push({
+      q: (t.value || '').trim(),
+      a: (a.value || '').trim(),
+      b: (b.value || '').trim(),
+      c: (c.value || '').trim(),
+      ans: (ans && ans.value) ? String(ans.value).toUpperCase() : 'A'
+    });
+  });
+
+  if (bad) return null;
+  return {
+    to: toEl.value.trim().slice(0, 12),
+    from: fromEl.value.trim().slice(0, 12),
+    msg: msgEl.value.trim(),
+    sig: CONFIG.signature,
+    qs: qs
+  };
+}
+
+function onBuild() {
+  if (state.building) return;
+  const data = readForm();
+  if (!data) { toast('请把名字、祝福和3道题都填完整哦'); return; }
+
+  const btn = $('btnBuild');
+  state.building = true;
+  btn.disabled = true;
+  btn.textContent = '生成中…';
+
+  const longUrl = baseUrl() + '?data=' + compressData(JSON.stringify(data));
+  const box = $('linkBox');
+  box.hidden = false;
+
+  generateWithShortLink(longUrl, {
+    input: $('linkOut'),
+    status: $('linkStatus'),
+    copy: $('btnCopyLink'),
+    onShort: function (s) { shortStore.card = s || ''; },
+    end: function () {
+      state.building = false;
+      btn.disabled = false;
+      btn.textContent = '生成专属贺卡';
+    }
+  });
+
+  try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+}
+
+function onPreview() {
+  if (state.building) return;
+  const data = readForm();
+  if (!data) { toast('请把名字、祝福和3道题都填完整哦'); return; }
+  state.previewData = data;
+  showCardView(data, true);
+}
+
+function exitPreview() {
+  state.preview = false;
+  switchView('viewSender');
+}
+
+/* =========================================================
+   接收者模式：渲染贺卡
+   ========================================================= */
+function normalizeQs(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter(function (q) {
+    return q && typeof q === 'object' &&
+      typeof q.q === 'string' && q.q.trim() &&
+      typeof q.a === 'string' && q.a.trim() &&
+      typeof q.b === 'string' && q.b.trim() &&
+      typeof q.c === 'string' && q.c.trim();
+  }).map(function (q) {
+    const ans = String(q.ans || 'A').trim().toUpperCase();
+    return {
+      q: q.q.trim(),
+      a: q.a.trim(),
+      b: q.b.trim(),
+      c: q.c.trim(),
+      ans: (ans === 'B' || ans === 'C') ? ans : 'A'
+    };
+  });
+}
+
+function resetCardUi() {
+  state.scratchDone = false;
+  state.qs = [];
+  state.quizIndex = 0;
+  state.answered = false;
+
+  hide('quizCard');
+  hide('eggCard');
+  hide('noQuizTip');
+  hide('scratchHint');
+
+  const qc = $('quizCard');
+  if (qc) { qc.style.opacity = '1'; qc.style.transform = 'none'; qc.style.transition = 'none'; }
+  stopMusicBox();
+  const music = $('musicBtn');
+  if (music) music.textContent = '♪ 点我听生日快乐歌';
+  if (state.audio) { try { state.audio.pause(); } catch (e) {} }
+}
+
+function showCardView(data, isPreview) {
+  state.data = data || {};
+  state.preview = !!isPreview;
+  resetCardUi();
+  switchView('viewCard');
+
+  const to = (data && data.to) ? String(data.to) : 'TA';
+  const from = (data && data.from) ? String(data.from) : '';
+
+  $('coverTitle').textContent = CONFIG.title || '给你一张贺卡';
+  $('greetLine').textContent = to + ' 给你做了一张贺卡';
+
+  const sub = $('fromSub');
+  if (from) { sub.textContent = '来自 ' + from + ' 的心意'; sub.hidden = false; }
+  else { sub.textContent = ''; sub.hidden = true; }
+
+  $('blessText').textContent = (data && data.msg) ? String(data.msg) : CONFIG.defaultMessage;
+  $('blessSign').textContent = (data && data.sig) ? String(data.sig) : CONFIG.signature;
+
+  $('previewBanner').hidden = !isPreview;
+
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      const hint = $('scratchHint');
+      if (hint) hint.hidden = false;
+      initScratch();
+    });
+  });
+}
+
+/* =========================================================
+   刮刮卡（Canvas 擦除 + 60% 自动揭开 + 粒子）
+   ========================================================= */
+function playParticles(count) {
+  const layer = $('particles');
+  if (!layer) return;
+  const chars = ['✦', '✧', '♥', '✿', '❋', '✶', '♡', '✺'];
+  const colors = ['#F2A65A', '#F9D79B', '#FF9B76', '#FFFFFF', '#FFC46B'];
+  const n = count || 20;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.textContent = chars[Math.floor(Math.random() * chars.length)];
+    p.style.left = (2 + Math.random() * 96) + '%';
+    p.style.fontSize = (12 + Math.random() * 16) + 'px';
+    p.style.color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+    p.style.animationDelay = (Math.random() * 0.8) + 's';
+    p.style.opacity = String(0.85 + Math.random() * 0.15);
+    layer.appendChild(p);
+    setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 4200);
+  }
+}
+
+function initScratch() {
+  const wrap = $('scratchWrap');
+  const canvas = $('scratchCanvas');
+  if (!wrap || !canvas) return;
+
+  canvas.style.display = 'block';
+  canvas.style.transition = 'none';
+  canvas.style.opacity = '1';
+
+  const w = Math.max(1, Math.round(wrap.clientWidth));
+  const h = Math.max(1, Math.round(wrap.clientHeight));
+
+  if (w < 40 || h < 40) {
+    canvas.style.display = 'none';
+    state.scratchDone = true;
+    showQuiz();
+    return;
+  }
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) {
+    canvas.style.display = 'none';
+    state.scratchDone = true;
+    showQuiz();
+    return;
+  }
+
+  const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  g.addColorStop(0, '#DAD6D1');
+  g.addColorStop(0.45, '#C7C3BE');
+  g.addColorStop(1, '#DDD9D4');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = 0; i < 170; i++) {
+    ctx.fillStyle = 'rgba(255,255,255,' + (0.04 + Math.random() * 0.07) + ')';
+    ctx.beginPath();
+    ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, (1 + Math.random() * 2) * dpr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = 'rgba(255,255,255,.7)';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '600 ' + Math.round(13 * dpr) + 'px -apple-system, "PingFang SC", sans-serif';
+  ctx.fillText('用手指刮开这里 ✦', canvas.width / 2, canvas.height / 2);
+
+  const R = Math.max(14, Math.round(Math.min(canvas.width, canvas.height) / 9));
+  let drawing = false;
+  let last = null;
+
+  function toCanvas(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * canvas.width / r.width,
+      y: (e.clientY - r.top) * canvas.height / r.height
+    };
+  }
+
+  function erase(p) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, R, 0, Math.PI * 2);
+    ctx.fill();
+    if (last) {
+      const dx = p.x - last.x;
+      const dy = p.y - last.y;
+      const dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+      const steps = Math.ceil(dist / (R * 0.6));
+      for (let i = 1; i <= steps; i++) {
+        ctx.beginPath();
+        ctx.arc(last.x + dx * i / steps, last.y + dy * i / steps, R, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    last = p;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function clearRatio() {
+    const step = Math.max(6, Math.round(10 * dpr));
+    let total = 0, clear = 0;
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    for (let y = 0; y < canvas.height; y += step) {
+      for (let x = 0; x < canvas.width; x += step) {
+        total++;
+        if (img[(y * canvas.width + x) * 4 + 3] < 40) clear++;
+      }
+    }
+    return total ? clear / total : 1;
+  }
+
+  function finish() {
+    if (state.scratchDone) return;
+    state.scratchDone = true;
+    canvas.style.transition = 'opacity .55s ease';
+    canvas.style.opacity = '0';
+    setTimeout(function () { canvas.style.display = 'none'; }, 620);
+    const hint = $('scratchHint');
+    if (hint) hint.hidden = true;
+    playParticles(26);
+    showQuiz();
+  }
+
+  function schedule() {
+    clearTimeout(scratchTimer);
+    scratchTimer = setTimeout(function () {
+      if (state.scratchDone) return;
+      let ratio = 0;
+      try { ratio = clearRatio(); } catch (e) { ratio = 0; }
+      if (ratio >= 0.6) finish();
+    }, 150);
+  }
+
+  canvas.onpointerdown = function (e) {
+    if (state.scratchDone) return;
+    if (e.cancelable) e.preventDefault();
+    drawing = true;
+    last = null;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    erase(toCanvas(e));
+    schedule();
+  };
+  canvas.onpointermove = function (e) {
+    if (!drawing || state.scratchDone) return;
+    if (e.cancelable) e.preventDefault();
+    erase(toCanvas(e));
+    schedule();
+  };
+  canvas.onpointerup = function () { drawing = false; last = null; schedule(); };
+  canvas.onpointercancel = function () { drawing = false; last = null; schedule(); };
+  canvas.onpointerleave = function () { if (drawing) { drawing = false; last = null; schedule(); } };
+}
+
+/* =========================================================
+   答题解锁彩蛋
+   ========================================================= */
+function showQuiz() {
+  const card = $('quizCard');
+  if (!card) return;
+  state.qs = normalizeQs(state.data && state.data.qs);
+
+  if (!state.qs.length) {
+    show('noQuizTip');
+    hide('quizBody');
+    card.hidden = false;
+    unlockEgg();
+  } else {
+    hide('noQuizTip');
+    show('quizBody');
+    card.hidden = false;
+    state.quizIndex = 0;
+    state.answered = false;
+    renderQuestion();
+  }
+
+  setTimeout(function () {
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }, 140);
+}
+
+function renderQuestion() {
+  const q = state.qs[state.quizIndex];
+  if (!q) return;
+  $('qProgress').textContent = '第 ' + (state.quizIndex + 1) + ' / ' + state.qs.length + ' 题';
+  $('qText').textContent = q.q;
+
+  const fb = $('feedback');
+  fb.textContent = '';
+  fb.className = 'feedback';
+
+  const opts = $('opts');
+  opts.textContent = '';
+
+  ['A', 'B', 'C'].forEach(function (k) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt';
+    btn.setAttribute('data-key', k);
+
+    const tag = document.createElement('span');
+    tag.className = 'opt-tag';
+    tag.textContent = k;
+
+    const txt = document.createElement('span');
+    txt.className = 'opt-txt';
+    txt.textContent = (k === 'A') ? q.a : (k === 'B' ? q.b : q.c);
+
+    btn.appendChild(tag);
+    btn.appendChild(txt);
+    btn.addEventListener('click', function () { onAnswer(k, btn); });
+    opts.appendChild(btn);
+  });
+}
+
+function onAnswer(key, btn) {
+  if (state.answered) return;
+  const q = state.qs[state.quizIndex];
+  if (!q) return;
+  const fb = $('feedback');
+
+  if (key === q.ans) {
+    state.answered = true;
+    btn.classList.add('ok');
+    Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'), function (b) {
+      b.classList.add('disabled');
+    });
+    fb.textContent = '答对啦 ✓';
+    fb.className = 'feedback ok';
+    playParticles(8);
+    setTimeout(function () {
+      state.answered = false;
+      state.quizIndex++;
+      if (state.quizIndex >= state.qs.length) finishQuiz();
+      else renderQuestion();
+    }, 780);
+  } else {
+    btn.classList.add('bad');
+    const hints = ['再想想～', '不对哦，再选一个 🙈', '好像不是这个…', '差一点点，重新点一个'];
+    fb.textContent = hints[Math.floor(Math.random() * hints.length)];
+    fb.className = 'feedback bad';
+    if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e) {} }
+    setTimeout(function () { btn.classList.remove('bad'); }, 480);
+  }
+}
+
+function finishQuiz() {
+  const card = $('quizCard');
+  if (card) {
+    card.style.transition = 'opacity .45s ease, transform .45s ease';
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(-6px)';
+    setTimeout(function () {
+      card.hidden = true;
+      card.style.transition = 'none';
+      card.style.opacity = '1';
+      card.style.transform = 'none';
+    }, 470);
+  }
+  unlockEgg();
+}
+
+function unlockEgg() {
+  const egg = $('eggCard');
+  if (!egg) return;
+  egg.hidden = false;
+  $('eggText').textContent = CONFIG.eggMessage || '彩蛋在这里 ✨';
+  playParticles(18);
+  setTimeout(function () {
+    try { egg.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }, 200);
+}
+
+/* =========================================================
+   音乐
+   CONFIG.music 留空 → 用内置「八音盒版 生日快乐歌」（Web Audio 现场合成，
+   不需要任何音频文件、不联网也能响）；填了地址 → 用那个 <audio>
+   ========================================================= */
+const MB_PITCH = { G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+const MB_BEAT = 0.45;   // 一拍的时长（秒），整体约 11 秒一遍
+const MB_REST = 0.22;   // 乐句之间的换气
+/* 旋律：[音名, 拍数]，共 4 句《生日快乐》 */
+const MB_MELODY = [
+  ['G4', 0.5], ['G4', 0.5], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
+  null,
+  ['G4', 0.5], ['G4', 0.5], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
+  null,
+  ['G4', 0.5], ['G4', 0.5], ['G5', 1], ['E5', 1], ['C5', 1], ['D5', 1],
+  null,
+  ['F5', 0.5], ['F5', 0.5], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 2]
+];
+
+let mbCtx = null, mbGain = null, mbOscs = [], mbTimer = null, mbPlaying = false;
+
+/* 一个音符 = 4 个正弦泛音叠加 + 快起慢衰，做出八音盒那种「叮」的脆响 */
+function mbPlayNote(freq, when, dur) {
+  const partials = [1, 2, 3, 4.02];
+  const levels = [1, 0.55, 0.3, 0.15];
+  const decay = Math.max(0.4, dur * 0.92);
+  for (let i = 0; i < partials.length; i++) {
+    const osc = mbCtx.createOscillator();
+    const gain = mbCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq * partials[i];
+    gain.gain.setValueAtTime(0.0001, when);
+    gain.gain.exponentialRampToValueAtTime(levels[i] * 0.42, when + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + decay);
+    osc.connect(gain);
+    gain.connect(mbGain);
+    osc.start(when);
+    osc.stop(when + decay + 0.02);
+    mbOscs.push(osc);
+    osc.onended = function () {
+      const idx = mbOscs.indexOf(osc);
+      if (idx >= 0) mbOscs.splice(idx, 1);
+      try { osc.disconnect(); gain.disconnect(); } catch (e) {}
+    };
+  }
+}
+
+/* 排一整遍，返回总时长（秒） */
+function mbSchedule(startAt) {
+  let t = startAt;
+  const total = startAt;
+  for (let i = 0; i < MB_MELODY.length; i++) {
+    const n = MB_MELODY[i];
+    if (!n) { t += MB_REST; continue; }
+    const freq = MB_PITCH[n[0]];
+    if (freq) mbPlayNote(freq, t, n[1] * MB_BEAT);
+    t += n[1] * MB_BEAT;
+  }
+  return t - total;
+}
+
+function startMusicBox() {
+  if (!mbCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { toast('这个浏览器放不了音乐，祝福照样收到～'); return false; }
+    mbCtx = new AC();
+    mbGain = mbCtx.createGain();
+    mbGain.gain.value = 0.35;
+    mbGain.connect(mbCtx.destination);
+  }
+  if (mbCtx.state === 'suspended' && mbCtx.resume) {
+    mbCtx.resume().catch(function () {});
+  }
+  mbPlaying = true;
+  const loopOnce = function () {
+    if (!mbPlaying || !mbCtx) return;
+    const len = mbSchedule(mbCtx.currentTime + 0.06);
+    mbTimer = setTimeout(loopOnce, Math.max(1000, (len - 0.25) * 1000));
+  };
+  loopOnce();
+  return true;
+}
+
+function stopMusicBox() {
+  mbPlaying = false;
+  clearTimeout(mbTimer);
+  mbTimer = null;
+  for (let i = 0; i < mbOscs.length; i++) {
+    try { mbOscs[i].stop(); } catch (e) {}
+    try { mbOscs[i].disconnect(); } catch (e) {}
+  }
+  mbOscs = [];
+}
+
+function toggleMusic() {
+  const btn = $('musicBtn');
+
+  // ① 用自备音频文件（CONFIG.music 填了地址）
+  if (CONFIG.music) {
+    try {
+      if (!state.audio) {
+        const a = new Audio();
+        a.preload = 'none';
+        a.loop = true;
+        a.onerror = function () { toast('这首歌暂时找不到，先收下祝福吧～'); };
+        a.src = CONFIG.music;
+        state.audio = a;
+      }
+      const a = state.audio;
+      if (a.paused) {
+        const p = a.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () { toast('这首歌暂时找不到，先收下祝福吧～'); });
+        }
+        if (btn) btn.textContent = '⏸ 暂停音乐';
+      } else {
+        a.pause();
+        if (btn) btn.textContent = '♪ 点我听生日快乐歌';
+      }
+    } catch (e) {
+      toast('这首歌暂时找不到，先收下祝福吧～');
+    }
+    return;
+  }
+
+  // ② 内置八音盒版《生日快乐》
+  if (mbPlaying) {
+    stopMusicBox();
+    if (btn) btn.textContent = '♪ 点我听生日快乐歌';
+    return;
+  }
+  if (startMusicBox() && btn) btn.textContent = '⏸ 暂停音乐';
+}
+
+/* =========================================================
+   异常兜底
+   ========================================================= */
+function showErrorView() {
+  switchView('viewError');
+}
+
+/* =========================================================
+   事件绑定 & 启动
+   ========================================================= */
+function bindEvents() {
+  $('btnBuild').addEventListener('click', onBuild);
+  $('btnPreview').addEventListener('click', onPreview);
+  $('btnCopyLink').addEventListener('click', function () {
+    // 复制按钮优先使用真正的短链，绝不留长链
+    copyAndToast(shortStore.card || $('linkOut').value);
+  });
+  $('exitPreview').addEventListener('click', exitPreview);
+  $('musicBtn').addEventListener('click', toggleMusic);
+  $('backToBuild').addEventListener('click', function () { switchView('viewSender'); });
+
+  window.addEventListener('resize', function () {
+    clearTimeout(window.__rszT);
+    window.__rszT = setTimeout(function () {
+      if (!state.data || state.scratchDone) return;
+      const cardView = $('viewCard');
+      if (cardView && cardView.hidden) return;
+      initScratch();
+    }, 280);
+  });
+}
+
+/* 读取 URL 参数：主查 location.search，兼容短链/托管把参数塞进 hash 的情况 */
+function readParams() {
+  var pairs = {};
+  function absorb(str) {
+    if (!str) return;
+    try {
+      var sp = new URLSearchParams(String(str).replace(/^\?/, ''));
+      sp.forEach(function (v, k) { pairs[k] = v; });
+    } catch (e) {}
+  }
+  absorb(location.search);
+  var hash = String(location.hash || '');
+  var qi = hash.indexOf('?');
+  if (qi >= 0) absorb(hash.slice(qi + 1));
+  return pairs;
+}
+
+var booted = false;
+
+function boot() {
+  if (booted) return;
+  booted = true;
+
+  applyTheme();
+  setupBg();
+  bindEvents();
+
+  var p = readParams();
+  var dataRaw = p.data || null;
+
+  // ① 有 data：直接进接收者模式（刮刮卡在首屏，自动铺好，不需要任何点击）
+  if (dataRaw) {
+    var card = parseCardPayload(dataRaw);
+    if (!card || (!card.msg && !card.qs && !card.to)) {
+      showErrorView();
+      return;
+    }
+    showCardView(card, false);
+    return;
+  }
+
+  // ② 没有参数：才显示发送者模式
+  switchView('viewSender');
+}
+
+/* 脚本就在 body 末尾，DOM 已就绪：立刻渲染，绝不先闪一屏别的页面 */
+if (document.getElementById('viewSender')) {
+  boot();
+} else if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+</script>
+</body>
+</html>
